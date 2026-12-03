@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { formServiceOptions, getFormServiceTitle } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -11,7 +11,6 @@ import { trackEvent } from "@/lib/analytics";
 type Status = "idle" | "submitting" | "error";
 
 export function EnquiryForm({ defaultService }: { defaultService?: string } = {}) {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const preselected = searchParams.get("service") ?? defaultService ?? "";
 
@@ -84,7 +83,7 @@ export function EnquiryForm({ defaultService }: { defaultService?: string } = {}
         page: window.location.pathname,
       });
 
-      router.push(`/thank-you?service=${encodeURIComponent(service)}`);
+      window.location.assign(`/thank-you?service=${encodeURIComponent(service)}`);
     } catch {
       setStatus("error");
       setErrorMessage("We couldn't reach the server. Please try again, or use WhatsApp below.");
