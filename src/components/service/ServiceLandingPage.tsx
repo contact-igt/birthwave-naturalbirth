@@ -63,6 +63,7 @@ export function ServiceLandingPage({ service }: { service: ServiceContent }) {
         accent={service.accent}
         image={service.image}
         illustration={service.illustration}
+        formService={service.slug}
       />
 
       <section className="bg-white py-16 md:py-24">

@@ -10,7 +10,7 @@ import { trackEvent } from "@/lib/analytics";
 
 type Status = "idle" | "submitting" | "error";
 
-export function EnquiryForm({ defaultService }: { defaultService?: string } = {}) {
+export function EnquiryForm({ defaultService, compact = false }: { defaultService?: string; compact?: boolean } = {}) {
   const searchParams = useSearchParams();
   const preselected = searchParams.get("service") ?? defaultService ?? "";
 
@@ -92,9 +92,9 @@ export function EnquiryForm({ defaultService }: { defaultService?: string } = {}
 
   return (
     <form
-      id="enquiry-form"
+      id={compact ? "hero-enquiry-form" : "enquiry-form"}
       onSubmit={handleSubmit}
-      className="relative scroll-mt-[100px] grid w-full max-w-full box-border gap-4 rounded-[24px] border border-border bg-white p-5 sm:p-8 overflow-hidden"
+      className={`relative scroll-mt-[100px] grid w-full max-w-full box-border ${compact ? "gap-3 rounded-[24px] border border-border bg-white p-5 shadow-[0_16px_48px_rgba(46,36,33,0.09)]" : "gap-4 rounded-[24px] border border-border bg-white p-5 sm:p-8"} overflow-hidden`}
     >
       {/* Honeypot — hidden from real users, bots often fill every field */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -110,26 +110,26 @@ export function EnquiryForm({ defaultService }: { defaultService?: string } = {}
         />
       </div>
 
-      <div className="grid w-full min-w-0 max-w-full gap-4 sm:grid-cols-2">
+      <div className={`grid w-full min-w-0 max-w-full gap-4 ${compact ? "grid-cols-1" : "sm:grid-cols-2"}`}>
         <label className="flex w-full min-w-0 max-w-full flex-col gap-1.5">
-          <span className="text-sm font-semibold text-ink">Name</span>
+          <span className={`font-semibold text-ink ${compact ? "text-xs" : "text-sm"}`}>Name</span>
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full min-w-0 max-w-full box-border min-h-11 rounded-xl border border-border bg-cream px-4 text-base text-ink outline-none transition-colors focus:border-brown"
+            className={`w-full min-w-0 max-w-full box-border ${compact ? "min-h-10 text-sm" : "min-h-11 text-base"} rounded-xl border border-border bg-cream px-4 text-ink outline-none transition-colors focus:border-brown`}
           />
           {fieldErrors.name && <span className="text-xs text-coral">{fieldErrors.name}</span>}
         </label>
         <label className="flex w-full min-w-0 max-w-full flex-col gap-1.5">
-          <span className="text-sm font-semibold text-ink">Phone</span>
+          <span className={`font-semibold text-ink ${compact ? "text-xs" : "text-sm"}`}>Phone</span>
           <input
             type="tel"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full min-w-0 max-w-full box-border min-h-11 rounded-xl border border-border bg-cream px-4 text-base text-ink outline-none transition-colors focus:border-brown"
+            className={`w-full min-w-0 max-w-full box-border ${compact ? "min-h-10 text-sm" : "min-h-11 text-base"} rounded-xl border border-border bg-cream px-4 text-ink outline-none transition-colors focus:border-brown`}
           />
           {fieldErrors.phone && (
             <span className="text-xs text-coral">{fieldErrors.phone}</span>
@@ -138,12 +138,12 @@ export function EnquiryForm({ defaultService }: { defaultService?: string } = {}
       </div>
 
       <label className="flex w-full min-w-0 max-w-full flex-col gap-1.5">
-        <span className="text-sm font-semibold text-ink">What do you need help with?</span>
+        <span className={`font-semibold text-ink ${compact ? "text-xs" : "text-sm"}`}>What do you need help with?</span>
         <select
           required
           value={service}
           onChange={(e) => setService(e.target.value)}
-          className="w-full min-w-0 max-w-full box-border truncate min-h-11 rounded-xl border border-border bg-cream px-4 text-base text-ink outline-none transition-colors focus:border-brown"
+          className={`w-full min-w-0 max-w-full box-border truncate ${compact ? "min-h-10 text-sm" : "min-h-11 text-base"} rounded-xl border border-border bg-cream px-4 text-ink outline-none transition-colors focus:border-brown`}
         >
           <option value="">Not sure yet</option>
           {formServiceOptions.map((s) => (
@@ -155,23 +155,23 @@ export function EnquiryForm({ defaultService }: { defaultService?: string } = {}
       </label>
 
       <label className="flex w-full min-w-0 max-w-full flex-col gap-1.5">
-        <span className="text-sm font-semibold text-ink">Email (optional)</span>
+        <span className={`font-semibold text-ink ${compact ? "text-xs" : "text-sm"}`}>Email (optional)</span>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full min-w-0 max-w-full box-border min-h-11 rounded-xl border border-border bg-cream px-4 text-base text-ink outline-none transition-colors focus:border-brown"
+          className={`w-full min-w-0 max-w-full box-border ${compact ? "min-h-10 text-sm" : "min-h-11 text-base"} rounded-xl border border-border bg-cream px-4 text-ink outline-none transition-colors focus:border-brown`}
         />
         {fieldErrors.email && <span className="text-xs text-coral">{fieldErrors.email}</span>}
       </label>
 
       <label className="flex w-full min-w-0 max-w-full flex-col gap-1.5">
-        <span className="text-sm font-semibold text-ink">Message (optional)</span>
+        <span className={`font-semibold text-ink ${compact ? "text-xs" : "text-sm"}`}>Message (optional)</span>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          rows={3}
-          className="w-full min-w-0 max-w-full box-border rounded-xl border border-border bg-cream px-4 py-3 text-base text-ink outline-none transition-colors focus:border-brown resize-y"
+          rows={compact ? 2 : 3}
+          className={`w-full min-w-0 max-w-full box-border rounded-xl border border-border bg-cream px-4 py-3 ${compact ? "text-sm" : "text-base"} text-ink outline-none transition-colors focus:border-brown resize-y`}
         />
       </label>
 
@@ -192,7 +192,7 @@ export function EnquiryForm({ defaultService }: { defaultService?: string } = {}
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-2 inline-flex min-h-11 w-full sm:w-auto items-center justify-center rounded-full bg-brown px-7 text-[15px] font-semibold text-white transition-all duration-150 hover:bg-brown-600 active:scale-[0.98] active:bg-brown-700 disabled:opacity-60 disabled:active:scale-100"
+        className={`mt-1 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brown px-7 ${compact ? "text-sm" : "text-[15px]"} font-semibold text-white transition-all duration-150 hover:bg-brown-600 active:scale-[0.98] active:bg-brown-700 disabled:opacity-60 disabled:active:scale-100`}
       >
         {status === "submitting" ? "Sending…" : "Send Enquiry"}
       </button>
@@ -220,9 +220,9 @@ export function EnquiryForm({ defaultService }: { defaultService?: string } = {}
         </div>
       )}
 
-      <p className="text-xs text-muted">
+      {!compact && <p className="text-xs text-muted">
         Prefer to call? {site.phone}.
-      </p>
+      </p>}
     </form>
   );
 }

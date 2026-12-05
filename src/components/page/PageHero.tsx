@@ -1,7 +1,8 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Container } from "@/components/Container";
 import { LineArtIllustration, type LineArtVariant } from "@/components/illustrations/LineArt";
+import { EnquiryForm } from "@/components/page/EnquiryForm";
 import { site } from "@/lib/site";
 
 const ACCENT = {
@@ -32,6 +33,7 @@ export function PageHero({
   accent = "rose",
   image,
   illustration,
+  formService,
   bookHref = "#contact-form",
 }: {
   eyebrow: string;
@@ -40,6 +42,7 @@ export function PageHero({
   accent?: keyof typeof ACCENT;
   image?: { src: string; alt: string; objectPosition?: string };
   illustration?: LineArtVariant;
+  formService?: string;
   bookHref?: string;
 }) {
   return (
@@ -81,22 +84,31 @@ export function PageHero({
           </div>
         </div>
 
-        <div
-          className={`relative mx-auto flex h-[380px] w-full max-w-lg items-center justify-center overflow-hidden rounded-[32px] ${ACCENT_BG[accent]} p-3.5 sm:h-[460px] sm:p-4`}
-        >
-          {image ? (
+        <div className="relative mx-auto w-full max-w-lg">
+          {formService ? (
+            <div className={`rounded-[32px] ${ACCENT_BG[accent]} p-3.5 sm:p-4`}>
+              <p className="mb-3 px-2 pt-1 font-display text-lg font-bold text-ink sm:px-3">
+                Request an appointment
+              </p>
+              <Suspense fallback={<div className="h-[380px] animate-pulse rounded-[24px] bg-white/80" />}>
+                <EnquiryForm defaultService={formService} compact />
+              </Suspense>
+            </div>
+          ) : image ? (
+            <div className={`relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[32px] ${ACCENT_BG[accent]} p-3.5 sm:h-[460px] sm:p-4`}>
             <div className="relative h-full w-full overflow-hidden rounded-[24px]">
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
                 sizes="(min-width: 1280px) 500px, 90vw"
-                className={`object-cover ${image.objectPosition ?? "object-top"}`}
+              className={`object-contain ${image.objectPosition ?? "object-center"}`}
                 priority
               />
             </div>
+            </div>
           ) : (
-            <>
+            <div className={`relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[32px] ${ACCENT_BG[accent]} p-3.5 sm:h-[460px] sm:p-4`}>
               <div
                 className={`absolute -left-8 top-10 h-52 w-52 rounded-full ${ACCENT_BLOBS[accent][0]}`}
                 aria-hidden="true"
@@ -113,7 +125,7 @@ export function PageHero({
                 variant={illustration ?? "pregnancy"}
                 className="relative h-64 w-64 opacity-90 sm:h-72 sm:w-72"
               />
-            </>
+            </div>
           )}
         </div>
       </Container>
