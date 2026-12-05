@@ -102,6 +102,7 @@ export function BirthDeliveryCarePage() {
           src: "/images/birthwave/birthwave-childbirth-workshop-01.png",
           alt: "Birth preparation workshop at Birthwave",
         }}
+        formService="natural-birth"
         illustration="birth"
       />
 
